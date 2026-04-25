@@ -1,0 +1,63 @@
+<!-- navbar.component.html -->
+<nav class="navbar" [ngClass]="navClasses()">
+  <div class="navbar__container">
+    <!-- Logo -->
+    <a routerLink="/home" class="navbar__logo" (click)="closeMenu()">
+      <span class="navbar__logo-icon">EB</span>
+      <span class="navbar__logo-text"
+        >Emmanuel<span class="accent">.</span>Bolu</span
+      >
+    </a>
+
+    <!-- Desktop nav links -->
+    <ul class="navbar__links">
+      @for (link of navLinks; track link.route) {
+        <li>
+          <a
+            [routerLink]="link.route"
+            routerLinkActive="active"
+            class="navbar__link"
+          >
+            {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    <!-- CTA button (desktop) -->
+    <a routerLink="/contact" class="btn btn--primary navbar__cta"> Hire Me </a>
+
+    <!-- Hamburger (mobile) -->
+    <button
+      class="navbar__hamburger"
+      [class.open]="menuOpen()"
+      (click)="toggleMenu()"
+      aria-label="Toggle navigation menu"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- Mobile drawer -->
+  <div class="navbar__mobile" [class.open]="menuOpen()">
+    <ul class="navbar__mobile-links">
+      @for (link of navLinks; track link.route) {
+        <li>
+          <a
+            [routerLink]="link.route"
+            routerLinkActive="active"
+            class="navbar__mobile-link"
+            (click)="closeMenu()"
+          >
+            {{ link.label }}
+          </a>
+        </li>
+      }
+    </ul>
+    <a routerLink="/contact" class="btn btn--primary" (click)="closeMenu()">
+      Hire Me
+    </a>
+  </div>
+</nav>

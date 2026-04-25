@@ -1,0 +1,323 @@
+// about.component.scss
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+// ── Page header (shared pattern) ──────────────────────────
+.page-header {
+  position: relative;
+  padding-block: $spacing-4xl $spacing-3xl;
+  overflow: hidden;
+  text-align: center;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+
+    .orb--blue {
+      position: absolute;
+      width: 500px;
+      height: 400px;
+      top: -30%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(ellipse, rgba($color-primary, 0.18), transparent 70%);
+      filter: blur(60px);
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      margin-block: $spacing-sm $spacing-md;
+    }
+
+    p {
+      max-width: 540px;
+      margin-inline: auto;
+      font-size: 1.05rem;
+    }
+  }
+}
+
+// ── Bio ───────────────────────────────────────────────────
+.bio {
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-3xl;
+    align-items: start;
+
+    @include lg {
+      grid-template-columns: 1fr 1.5fr;
+    }
+  }
+
+  &__visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $spacing-xl;
+  }
+
+  &__avatar-wrap {
+    position: relative;
+    width: 240px;
+    height: 240px;
+  }
+
+  &__avatar-placeholder {
+    position: absolute;
+    inset: 0;
+    @include flex-center;
+    @include glass-card;
+    @include glow-border($color-primary);
+    border-radius: $radius-xl;
+    font-family: $font-heading;
+    font-size: 4rem;
+    font-weight: 800;
+    @include gradient-text($color-primary, $color-accent);
+  }
+
+  &__avatar-deco {
+    position: absolute;
+    border-radius: $radius-full;
+    border: 1px dashed rgba($color-primary, 0.2);
+
+    &--1 {
+      width: 110%;
+      height: 110%;
+      top: -5%;
+      left: -5%;
+      animation: rotateDeco 20s linear infinite;
+    }
+    &--2 {
+      width: 125%;
+      height: 125%;
+      top: -12.5%;
+      left: -12.5%;
+      animation: rotateDeco 30s linear infinite reverse;
+      border-color: rgba($color-accent, 0.15);
+    }
+  }
+
+  &__quick-info {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    width: 100%;
+  }
+
+  &__text {
+    h2 { margin-block: $spacing-sm $spacing-lg; }
+    p + p { margin-top: $spacing-md; }
+  }
+
+  &__actions {
+    display: flex;
+    gap: $spacing-md;
+    flex-wrap: wrap;
+    margin-top: $spacing-xl;
+  }
+}
+
+.info-chip {
+  @include glass-card;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: 0.6rem $spacing-md;
+  font-size: 0.85rem;
+  color: $color-text-muted;
+  border-color: $color-border-subtle;
+  border-radius: $radius-md;
+  transition: $transition-fast;
+
+  &:hover {
+    border-color: rgba($color-primary, 0.25);
+    color: $color-text;
+  }
+
+  span:first-child { font-size: 1rem; }
+}
+
+// ── Skills ────────────────────────────────────────────────
+.skills {
+  position: relative;
+  overflow: hidden;
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    background: $color-bg-surface;
+    z-index: -1;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-xl;
+    margin-top: $spacing-3xl;
+
+    @include md {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+.skill-item {
+  &__header {
+    @include flex-between;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__name {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: $color-text;
+  }
+
+  &__level {
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: $font-heading;
+  }
+}
+
+.skill-bar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: $radius-full;
+  overflow: hidden;
+
+  &__fill {
+    height: 100%;
+    border-radius: $radius-full;
+    width: 0; // animated via JS
+    transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 8px currentColor;
+  }
+}
+
+// ── Section header shared ─────────────────────────────────
+.section-header {
+  text-align: center;
+  margin-bottom: $spacing-3xl;
+
+  h2 { margin-top: $spacing-sm; }
+}
+
+// ── Timeline ──────────────────────────────────────────────
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+  padding-left: 2.5rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient($color-primary, $color-accent, transparent);
+  }
+
+  &__item {
+    position: relative;
+    padding-bottom: $spacing-2xl;
+
+    &:last-child { padding-bottom: 0; }
+  }
+
+  &__marker {
+    position: absolute;
+    left: -2.5rem;
+    top: 4px;
+    width: 22px;
+    height: 22px;
+    background: $color-primary;
+    border-radius: $radius-sm;
+    @include flex-center;
+    color: #fff;
+    border: 2px solid $color-bg;
+    z-index: 1;
+
+    &--edu {
+      background: $color-accent;
+      color: $color-bg;
+    }
+  }
+
+  &__card {
+    @include glass-card;
+    padding: $spacing-xl;
+    border-color: $color-border-subtle;
+    transition: $transition-smooth;
+
+    &:hover {
+      border-color: rgba($color-primary, 0.25);
+      transform: translateX(4px);
+    }
+  }
+
+  &__meta {
+    @include flex-between;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__year {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: $color-primary;
+    font-family: $font-heading;
+    letter-spacing: 0.05em;
+  }
+
+  &__type {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.6rem;
+    background: rgba($color-primary, 0.12);
+    color: $color-primary;
+    border-radius: $radius-full;
+    font-weight: 500;
+
+    &--edu {
+      background: rgba($color-accent, 0.12);
+      color: $color-accent;
+    }
+  }
+
+  &__title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+    color: $color-text;
+  }
+
+  &__company {
+    font-size: 0.85rem;
+    color: $color-primary-light;
+    margin-bottom: $spacing-sm;
+    font-weight: 500;
+  }
+
+  &__desc {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: $color-text-subtle;
+    margin: 0;
+  }
+}
+
+// ── Keyframes ─────────────────────────────────────────────
+@keyframes rotateDeco {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}

@@ -1,0 +1,160 @@
+// ============================================
+// _mixins.scss — Reusable Mixins
+// ============================================
+@use 'variables' as *;
+
+// --- Responsive Breakpoints ---
+@mixin sm {
+  @media (min-width: #{$bp-sm}) { @content; }
+}
+@mixin md {
+  @media (min-width: #{$bp-md}) { @content; }
+}
+@mixin lg {
+  @media (min-width: #{$bp-lg}) { @content; }
+}
+@mixin xl {
+  @media (min-width: #{$bp-xl}) { @content; }
+}
+
+// --- Flexbox helpers ---
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// --- Container ---
+@mixin container {
+  width: 100%;
+  max-width: $container-max;
+  margin-inline: auto;
+  padding-inline: $spacing-lg;
+
+  @include md {
+    padding-inline: $spacing-xl;
+  }
+}
+
+// --- Section padding ---
+@mixin section-padding {
+  padding-block: $spacing-4xl;
+
+  @include md {
+    padding-block: calc(#{$spacing-4xl} * 1.25);
+  }
+}
+
+// --- Gradient text ---
+@mixin gradient-text($from: $color-primary, $to: $color-accent) {
+  background: linear-gradient(135deg, $from 0%, $to 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// --- Glass card ---
+@mixin glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid $color-border-subtle;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: $radius-lg;
+}
+
+// --- Glow border ---
+@mixin glow-border($color: $color-primary) {
+  border: 1px solid rgba($color, 0.3);
+  box-shadow: 0 0 20px rgba($color, 0.15), inset 0 0 20px rgba($color, 0.05);
+}
+
+// --- Button base ---
+@mixin btn-base {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: 0.75rem 1.75rem;
+  border: none;
+  border-radius: $radius-full;
+  font-family: $font-body;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: $transition-smooth;
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+// --- Section label ---
+@mixin section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-sm;
+  font-family: $font-body;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $color-primary;
+  margin-bottom: $spacing-md;
+
+  &::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 2px;
+    background: $color-primary;
+    flex-shrink: 0;
+  }
+}
+
+// --- Truncate text ---
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// --- Smooth scroll ---
+@mixin smooth-transition($props...) {
+  $result: ();
+  @each $prop in $props {
+    $result: append($result, $prop 0.35s cubic-bezier(0.4, 0, 0.2, 1), comma);
+  }
+  transition: $result;
+}
+
+// --- Animated underline ---
+@mixin animated-underline($color: $color-primary) {
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: $color;
+    transition: width 0.3s ease;
+  }
+
+  &:hover::after {
+    width: 100%;
+  }
+}

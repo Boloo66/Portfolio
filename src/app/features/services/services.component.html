@@ -1,0 +1,97 @@
+<!-- services.component.html -->
+
+<!-- Page header -->
+<section class="page-header">
+  <div class="page-header__bg"><div class="orb orb--blue"></div></div>
+  <div class="container page-header__content">
+    <span class="section-label">What I Offer</span>
+    <h1>My <span class="gradient-text">Services</span></h1>
+    <p>End-to-end digital solutions — from design systems to production deployments.</p>
+  </div>
+</section>
+
+<!-- Services grid -->
+<section class="services-section section">
+  <div class="container">
+    <div class="services__grid">
+      @for (service of services; track service.title; let i = $index) {
+        <div class="service-card reveal" [class]="'reveal-delay-' + ((i % 3) + 1)">
+          <div class="service-card__icon-wrap" [style.--accent]="service.accent">
+            <span class="service-card__icon">{{ service.icon }}</span>
+          </div>
+          <h3 class="service-card__title">{{ service.title }}</h3>
+          <p class="service-card__desc">{{ service.description }}</p>
+          <ul class="service-card__features">
+            @for (feature of service.features; track feature) {
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                     width="14" height="14" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                {{ feature }}
+              </li>
+            }
+          </ul>
+          <div class="service-card__line" [style.background]="service.accent"></div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Pricing section -->
+<section class="pricing section">
+  <div class="pricing__bg"></div>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">Transparent Pricing</span>
+      <h2>Simple, Fair <span class="gradient-text">Pricing</span></h2>
+      <p>No hidden fees. Clear deliverables. Satisfaction guaranteed.</p>
+    </div>
+
+    <div class="pricing__grid">
+      @for (plan of pricingPlans; track plan.name; let i = $index) {
+        <div class="pricing-card reveal" [class]="'reveal-delay-' + (i + 1)"
+             [class.pricing-card--popular]="plan.popular">
+
+          @if (plan.popular) {
+            <div class="pricing-card__popular-badge">Most Popular</div>
+          }
+
+          <div class="pricing-card__header">
+            <h3 class="pricing-card__name">{{ plan.name }}</h3>
+            <div class="pricing-card__price">
+              <span class="pricing-card__amount">{{ plan.price }}</span>
+              <span class="pricing-card__period">{{ plan.period }}</span>
+            </div>
+            <p class="pricing-card__desc">{{ plan.description }}</p>
+          </div>
+
+          <ul class="pricing-card__features">
+            @for (feature of plan.features; track feature) {
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                     width="14" height="14" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                {{ feature }}
+              </li>
+            }
+          </ul>
+
+          <a routerLink="/contact"
+             class="btn"
+             [class.btn--primary]="plan.popular"
+             [class.btn--outline]="!plan.popular">
+            {{ plan.cta }}
+          </a>
+        </div>
+      }
+    </div>
+
+    <p class="pricing__note reveal">
+      All projects include a free initial consultation. Prices in USD.
+      <a routerLink="/contact" class="pricing__note-link">Custom quote?</a>
+    </p>
+  </div>
+</section>

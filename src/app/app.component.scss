@@ -1,0 +1,7 @@
+// app.component.scss
+@use '../styles/variables' as *;
+
+.main-content {
+  min-height: calc(100vh - $navbar-height);
+  padding-top: $navbar-height; // offset for fixed navbar
+}

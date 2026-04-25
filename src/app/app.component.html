@@ -1,0 +1,14 @@
+<!-- app.component.html -->
+<!-- The root shell: navbar on top, page content in the middle, footer at the bottom -->
+
+<app-navbar />
+
+<main class="main-content">
+  <!-- router-outlet renders whichever page the user navigated to -->
+  <router-outlet />
+</main>
+
+<app-footer />
+
+<!-- Floating scroll-to-top button -->
+<app-scroll-to-top />

@@ -1,0 +1,125 @@
+<!-- home.component.html -->
+
+<!-- ══════════════════════════════════════════ HERO ══ -->
+<section class="hero">
+  <!-- Ambient background orbs -->
+  <div class="hero__bg">
+    <div class="orb orb--blue"></div>
+    <div class="orb orb--teal"></div>
+    <div class="orb orb--dark"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <div class="container hero__content">
+    <!-- Left column: text -->
+    <div class="hero__text">
+      <span class="hero__eyebrow">
+        <span class="dot"></span>
+        Available for work
+      </span>
+
+      <h1 class="hero__heading">
+        Hey! I'm<br />
+        <span class="hero__name">Emmanuel Bolu</span>
+      </h1>
+
+      <h2 class="hero__role">
+        I'm a
+        <span class="hero__typed"
+          >{{ displayedRole() }}<span class="cursor">|</span></span
+        >
+      </h2>
+
+      <p class="hero__bio">
+        I build scalable web applications with clean architecture and
+        pixel-perfect UIs. Passionate about performance, accessibility, and
+        developer experience.
+      </p>
+
+      <!-- Tech stack pills -->
+      <div class="hero__tech">
+        @for (tech of techStack; track tech) {
+          <span class="tech-pill">{{ tech }}</span>
+        }
+      </div>
+
+      <!-- CTA buttons -->
+      <div class="hero__actions">
+        <a routerLink="/projects" class="btn btn--primary">
+          View My Work
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            width="16"
+            height="16"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </a>
+        <a routerLink="/contact" class="btn btn--outline"> Let's Talk </a>
+      </div>
+    </div>
+
+    <!-- Right column: avatar card -->
+    <div class="hero__visual">
+      <div class="hero__card">
+        <!-- Avatar placeholder — swap with <img> when you have a photo -->
+        <div class="hero__avatar">
+          <div class="avatar-initials">EB</div>
+          <div class="avatar-ring avatar-ring--1"></div>
+          <div class="avatar-ring avatar-ring--2"></div>
+        </div>
+
+        <!-- Floating badge chips -->
+        <div class="badge badge--tl">
+          <span class="badge__dot"></span>
+          Open to work
+        </div>
+        <div class="badge badge--br">
+          <span class="badge__icon">⚡</span>
+          Angular 19
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="hero__scroll-hint">
+    <span>Scroll</span>
+    <div class="hero__scroll-line"></div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ STATS ══ -->
+<section class="stats section">
+  <div class="container">
+    <div class="stats__grid">
+      @for (stat of stats; track stat.label; let i = $index) {
+        <div class="stat-card reveal" [class]="'reveal-delay-' + (i + 1)">
+          <span class="stat-card__value">{{ stat.value }}</span>
+          <span class="stat-card__label">{{ stat.label }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════ FEATURED CTA ══ -->
+<section class="cta-strip section">
+  <div class="container">
+    <div class="cta-strip__inner reveal">
+      <div class="cta-strip__text">
+        <h3>Ready to build something amazing?</h3>
+        <p>Let's discuss your project and bring your vision to life.</p>
+      </div>
+      <div class="cta-strip__actions">
+        <a routerLink="/contact" class="btn btn--primary">Start a Project</a>
+        <a routerLink="/about" class="btn btn--outline">Learn About Me</a>
+      </div>
+    </div>
+  </div>
+</section>

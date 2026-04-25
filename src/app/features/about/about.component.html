@@ -1,0 +1,188 @@
+<!-- about.component.html -->
+
+<!-- ══════════════════════════════════════════ PAGE HEADER -->
+<section class="page-header">
+  <div class="page-header__bg">
+    <div class="orb orb--blue"></div>
+  </div>
+  <div class="container page-header__content">
+    <span class="section-label">Who I Am</span>
+    <h1>About <span class="gradient-text">Me</span></h1>
+    <p>
+      Developer by trade, designer at heart — driven by curiosity and a
+      relentless pursuit of clean code.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ BIO SECTION -->
+<section class="bio section">
+  <div class="container">
+    <div class="bio__grid">
+      <!-- Avatar -->
+      <div class="bio__visual reveal">
+        <div class="bio__avatar-wrap">
+          <div class="bio__avatar-placeholder">EB</div>
+          <div class="bio__avatar-deco bio__avatar-deco--1"></div>
+          <div class="bio__avatar-deco bio__avatar-deco--2"></div>
+        </div>
+
+        <div class="bio__quick-info">
+          <div class="info-chip"><span>🌍</span> Lagos, Nigeria</div>
+          <div class="info-chip"><span>💼</span> Open to opportunities</div>
+          <div class="info-chip"><span>🎓</span> B.Sc. Computer Science</div>
+          <div class="info-chip"><span>🌐</span> EN / FR</div>
+        </div>
+      </div>
+
+      <!-- Bio text -->
+      <div class="bio__text reveal reveal-delay-1">
+        <span class="section-label">My Story</span>
+        <h2>
+          Turning ideas into <span class="gradient-text">digital reality</span>
+        </h2>
+        <p>
+          I'm a full stack developer with 3+ years of experience building
+          production-grade web applications. I fell in love with Angular for its
+          opinionated structure and powerful tooling — it matches the way my
+          brain works.
+        </p>
+        <p>
+          Beyond code, I care deeply about the people who use what I build. That
+          means accessible interfaces, thoughtful UX, and blazing performance
+          across every device. I'm a firm believer that great software is
+          invisible — it just works.
+        </p>
+        <p>
+          When I'm not shipping features, you'll find me contributing to open
+          source, writing on dev.to, or experimenting with generative art. Let's
+          build something that matters.
+        </p>
+
+        <div class="bio__actions">
+          <a href="#" class="btn btn--primary" download>
+            Download CV
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              width="16"
+              height="16"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+          </a>
+          <a routerLink="/contact" class="btn btn--outline">Hire Me</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ SKILLS -->
+<section class="skills section">
+  <div class="skills__bg"></div>
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">What I Know</span>
+      <h2>Skills & <span class="gradient-text">Expertise</span></h2>
+    </div>
+
+    <div class="skills__grid">
+      @for (skill of skills; track skill.name; let i = $index) {
+        <div
+          class="skill-item reveal"
+          [class]="'reveal-delay-' + ((i % 3) + 1)"
+        >
+          <div class="skill-item__header">
+            <span class="skill-item__name">{{ skill.name }}</span>
+            <span class="skill-item__level" [style.color]="skill.color"
+              >{{ skill.level }}%</span
+            >
+          </div>
+          <div class="skill-bar">
+            <div
+              class="skill-bar__fill"
+              [attr.data-level]="skill.level"
+              [style.background]="skill.color"
+            ></div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ TIMELINE -->
+<section class="timeline-section section">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-label">My Journey</span>
+      <h2>Experience & <span class="gradient-text">Education</span></h2>
+    </div>
+
+    <div class="timeline">
+      @for (item of timeline; track item.year; let i = $index) {
+        <div
+          class="timeline__item reveal"
+          [class]="'reveal-delay-' + ((i % 3) + 1)"
+        >
+          <div
+            class="timeline__marker"
+            [class.timeline__marker--edu]="item.type === 'education'"
+          >
+            @if (item.type === "work") {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                width="14"
+                height="14"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect x="2" y="7" width="20" height="14" rx="2" />
+                <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" />
+              </svg>
+            } @else {
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                width="14"
+                height="14"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              </svg>
+            }
+          </div>
+
+          <div class="timeline__card">
+            <div class="timeline__meta">
+              <span class="timeline__year">{{ item.year }}</span>
+              <span
+                class="timeline__type"
+                [class.timeline__type--edu]="item.type === 'education'"
+              >
+                {{ item.type === "work" ? "Work" : "Education" }}
+              </span>
+            </div>
+            <h4 class="timeline__title">{{ item.title }}</h4>
+            <p class="timeline__company">{{ item.company }}</p>
+            <p class="timeline__desc">{{ item.description }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

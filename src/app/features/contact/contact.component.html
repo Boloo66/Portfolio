@@ -1,0 +1,220 @@
+<!-- contact.component.html -->
+
+<!-- Page header -->
+<section class="page-header">
+  <div class="page-header__bg"><div class="orb orb--blue"></div></div>
+  <div class="container page-header__content">
+    <span class="section-label">Say Hello</span>
+    <h1>Get In <span class="gradient-text">Touch</span></h1>
+    <p>
+      Have a project in mind? I'd love to hear about it. Send me a message and
+      let's talk.
+    </p>
+  </div>
+</section>
+
+<!-- Contact body -->
+<section class="contact section">
+  <div class="container">
+    <div class="contact__grid">
+      <!-- Left: Info panel -->
+      <aside class="contact__info reveal">
+        <h3>Let's work together</h3>
+        <p>
+          Whether you have a project proposal, a quick question, or just want to
+          say hi — my inbox is always open. I'll get back to you within 24
+          hours.
+        </p>
+
+        <ul class="contact__list">
+          @for (item of contactInfo; track item.label) {
+            <li class="contact__item">
+              <span class="contact__item-icon">{{ item.icon }}</span>
+              <div class="contact__item-body">
+                <span class="contact__item-label">{{ item.label }}</span>
+                @if (item.href) {
+                  <a
+                    [href]="item.href"
+                    target="_blank"
+                    rel="noopener"
+                    class="contact__item-value link"
+                  >
+                    {{ item.value }}
+                  </a>
+                } @else {
+                  <span class="contact__item-value">{{ item.value }}</span>
+                }
+              </div>
+            </li>
+          }
+        </ul>
+
+        <!-- Availability indicator -->
+        <div class="contact__availability">
+          <span class="dot"></span>
+          <span>Currently available for new projects</span>
+        </div>
+      </aside>
+
+      <!-- Right: Form -->
+      <div class="contact__form-wrap reveal reveal-delay-2">
+        <!-- Success state -->
+        @if (sendStatus() === "success") {
+          <div class="form-feedback form-feedback--success">
+            <span class="form-feedback__icon">🎉</span>
+            <h4>Message sent!</h4>
+            <p>
+              Thanks for reaching out. I'll get back to you within 24 hours.
+            </p>
+            <button class="btn btn--outline" (click)="resetStatus()">
+              Send another
+            </button>
+          </div>
+        }
+
+        <!-- Error state -->
+        @if (sendStatus() === "error") {
+          <div class="form-feedback form-feedback--error">
+            <span class="form-feedback__icon">❌</span>
+            <h4>Oops, something went wrong</h4>
+            <p>
+              Please try again or email me directly at
+              hello&#64;oguntadeemmanuel
+            </p>
+            <button class="btn btn--outline" (click)="resetStatus()">
+              Try again
+            </button>
+          </div>
+        }
+
+        <!-- Form (hidden when feedback shown) -->
+        @if (sendStatus() === "idle" || sendStatus() === "sending") {
+          <form
+            class="contact-form"
+            #contactForm="ngForm"
+            (ngSubmit)="onSubmit(contactForm)"
+            novalidate
+          >
+            <div class="form-row">
+              <!-- Name -->
+              <div
+                class="form-group"
+                [class.error]="nameField.invalid && nameField.touched"
+              >
+                <label class="form-label" for="name">Full Name *</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  class="form-control"
+                  placeholder="Emmanuel Bolu"
+                  [(ngModel)]="formData.name"
+                  #nameField="ngModel"
+                  required
+                  minlength="2"
+                />
+                @if (nameField.invalid && nameField.touched) {
+                  <span class="form-error">Please enter your name</span>
+                }
+              </div>
+
+              <!-- Email -->
+              <div
+                class="form-group"
+                [class.error]="emailField.invalid && emailField.touched"
+              >
+                <label class="form-label" for="email">Email Address *</label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  class="form-control"
+                  placeholder="hello@example.com"
+                  [(ngModel)]="formData.email"
+                  #emailField="ngModel"
+                  required
+                  email
+                />
+                @if (emailField.invalid && emailField.touched) {
+                  <span class="form-error">Please enter a valid email</span>
+                }
+              </div>
+            </div>
+
+            <!-- Subject -->
+            <div
+              class="form-group"
+              [class.error]="subjectField.invalid && subjectField.touched"
+            >
+              <label class="form-label" for="subject">Subject *</label>
+              <input
+                id="subject"
+                name="subject"
+                type="text"
+                class="form-control"
+                placeholder="Project inquiry / Collaboration / etc."
+                [(ngModel)]="formData.subject"
+                #subjectField="ngModel"
+                required
+              />
+              @if (subjectField.invalid && subjectField.touched) {
+                <span class="form-error">Please enter a subject</span>
+              }
+            </div>
+
+            <!-- Message -->
+            <div
+              class="form-group"
+              [class.error]="messageField.invalid && messageField.touched"
+            >
+              <label class="form-label" for="message">Message *</label>
+              <textarea
+                id="message"
+                name="message"
+                class="form-control form-control--textarea"
+                placeholder="Tell me about your project, timeline, and budget..."
+                rows="5"
+                [(ngModel)]="formData.message"
+                #messageField="ngModel"
+                required
+                minlength="20"
+              ></textarea>
+              @if (messageField.invalid && messageField.touched) {
+                <span class="form-error"
+                  >Message must be at least 20 characters</span
+                >
+              }
+            </div>
+
+            <!-- Submit -->
+            <button
+              type="submit"
+              class="btn btn--primary contact-form__submit"
+              [disabled]="sendStatus() === 'sending'"
+            >
+              @if (sendStatus() === "sending") {
+                <span class="spinner"></span>
+                Sending…
+              } @else {
+                Send Message
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  width="16"
+                  height="16"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              }
+            </button>
+          </form>
+        }
+      </div>
+    </div>
+  </div>
+</section>
